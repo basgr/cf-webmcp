@@ -1708,13 +1708,15 @@ describe("templates: the widget is opt-in, and switched on explicitly where a te
 
   it("the committed JSON schema gives fallback_widget the default false (npm run build:schema)", async () => {
     const schema = JSON.parse(await fs.readFile(path.join(repoRoot, "schemas", "webmcp.schema.json"), "utf8"));
-    const features = schema.definitions.WebMCPConfig.properties.features.properties;
+    const config = schema.definitions?.WebMCPConfig ?? schema;
+    const features = config.properties.features.properties;
     expect(features.fallback_widget).toEqual({ type: "boolean", default: false });
   });
 
   it("the committed JSON schema patterns for [site] accept what the zod schema accepts, upper case included", async () => {
     const schema = JSON.parse(await fs.readFile(path.join(repoRoot, "schemas", "webmcp.schema.json"), "utf8"));
-    const site = schema.definitions.WebMCPConfig.properties.site.properties;
+    const config = schema.definitions?.WebMCPConfig ?? schema;
+    const site = config.properties.site.properties;
     // As an editor applies them: no flags.
     const publicUrl = new RegExp(site.public_url.pattern);
     const domain = new RegExp(site.domain.pattern);
