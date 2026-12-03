@@ -1,3 +1,10 @@
+## Unreleased
+
+- Upgrade the production validator to Zod 4.6.7 and replace `zod-to-json-schema` with Zod 4 `z.toJSONSchema` for the committed editor schema.
+- Use `prefault({})` for nested object defaults so missing sub-blocks still receive their documented defaults under Zod 4.
+- The generated JSON Schema is now a direct draft-07 root object; tests accept both the previous named-definition wrapper and the new direct root.
+- Verification on the T4H fork: 2,234 Worker tests and 893 script tests passed; build passed; `npm audit --omit=dev` reports zero vulnerabilities. Five high-severity findings remain in development-only Cloudflare test tooling.
+
 # Upgrades and versioning
 
 ## v0.6.2

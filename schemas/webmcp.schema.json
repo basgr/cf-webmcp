@@ -1,1145 +1,1188 @@
 {
-  "$ref": "#/definitions/WebMCPConfig",
-  "definitions": {
-    "WebMCPConfig": {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "number",
+      "const": 1
+    },
+    "site": {
       "type": "object",
       "properties": {
-        "schema_version": {
-          "type": "number",
-          "const": 1
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9.-]+(:\\d+)?$"
         },
-        "site": {
-          "type": "object",
-          "properties": {
-            "domain": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "^[A-Za-z0-9.-]+(:\\d+)?$"
-            },
-            "name": {
-              "type": "string",
-              "minLength": 1
-            },
-            "description": {
-              "type": "string",
-              "default": ""
-            },
-            "locale": {
-              "type": "string",
-              "default": "en"
-            },
-            "public_url": {
-              "type": "string",
-              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/[A-Za-z0-9.-]+(:\\d+)?$"
-            }
-          },
-          "required": [
-            "domain",
-            "name"
-          ],
-          "additionalProperties": false
+        "name": {
+          "type": "string",
+          "minLength": 1
         },
-        "origin": {
-          "type": "object",
-          "properties": {
-            "base_url": {
-              "type": "string",
-              "format": "uri"
-            },
-            "allowed_origins": {
-              "type": "array",
-              "items": {
-                "$ref": "#/definitions/WebMCPConfig/properties/origin/properties/base_url"
-              },
-              "minItems": 1
-            },
-            "forward_cookies": {
-              "type": "boolean",
-              "default": false
-            }
-          },
-          "required": [
-            "base_url",
-            "allowed_origins"
-          ],
-          "additionalProperties": false
+        "description": {
+          "default": "",
+          "type": "string"
         },
-        "features": {
-          "type": "object",
-          "properties": {
-            "inject_html": {
-              "type": "boolean",
-              "default": true
-            },
-            "webmcp_landing": {
-              "type": "boolean",
-              "default": true
-            },
-            "manifest": {
-              "type": "boolean",
-              "default": true
-            },
-            "link_header": {
-              "type": "boolean",
-              "default": true
-            },
-            "link_tag": {
-              "type": "boolean",
-              "default": true
-            },
-            "llms_txt": {
-              "type": "boolean",
-              "default": true
-            },
-            "robots_txt": {
-              "type": "boolean",
-              "default": true
-            },
-            "agents_md": {
-              "type": "boolean",
-              "default": true
-            },
-            "api_catalog": {
-              "type": "boolean",
-              "default": true
-            },
-            "ai_catalog": {
-              "type": "boolean",
-              "default": false
-            },
-            "agent_skills": {
-              "type": "boolean",
-              "default": true
-            },
-            "agent_skills_index": {
-              "type": "boolean",
-              "default": true
-            },
-            "subresource_integrity": {
-              "type": "boolean",
-              "default": true
-            },
-            "fallback_widget": {
-              "type": "boolean",
-              "default": false
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+        "locale": {
+          "default": "en",
+          "type": "string"
         },
-        "manifest": {
-          "type": "object",
-          "properties": {
-            "path": {
-              "type": "string",
-              "minLength": 1,
-              "default": "/.well-known/webmcp"
-            },
-            "aliases": {
-              "type": "array",
-              "items": {
-                "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path"
-              },
-              "default": [
-                "/.well-known/webmcp.json"
-              ]
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+        "public_url": {
+          "type": "string",
+          "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/[A-Za-z0-9.-]+(:\\d+)?$"
+        }
+      },
+      "required": [
+        "domain",
+        "name"
+      ]
+    },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "base_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "allowed_origins": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "forward_cookies": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "base_url",
+        "allowed_origins"
+      ]
+    },
+    "features": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "inject_html": {
+          "default": true,
+          "type": "boolean"
         },
         "webmcp_landing": {
-          "type": "object",
-          "properties": {
-            "path": {
-              "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path",
-              "default": "/mcp"
-            },
-            "template": {
-              "type": "string"
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+          "default": true,
+          "type": "boolean"
+        },
+        "manifest": {
+          "default": true,
+          "type": "boolean"
+        },
+        "link_header": {
+          "default": true,
+          "type": "boolean"
+        },
+        "link_tag": {
+          "default": true,
+          "type": "boolean"
         },
         "llms_txt": {
-          "type": "object",
-          "properties": {
-            "path": {
-              "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path",
-              "default": "/llms.txt"
-            },
-            "mode": {
-              "type": "string",
-              "enum": [
-                "merge",
-                "replace",
-                "passthrough",
-                "synthesize"
-              ],
-              "default": "merge"
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+          "default": true,
+          "type": "boolean"
         },
         "robots_txt": {
-          "type": "object",
-          "properties": {
-            "path": {
-              "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path",
-              "default": "/robots.txt"
-            },
-            "mode": {
-              "type": "string",
-              "enum": [
-                "merge",
-                "passthrough"
-              ],
-              "default": "merge"
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+          "default": true,
+          "type": "boolean"
         },
         "agents_md": {
-          "type": "object",
-          "properties": {
-            "path": {
-              "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path",
-              "default": "/.well-known/agents.md"
-            },
-            "mode": {
-              "type": "string",
-              "enum": [
-                "merge",
-                "replace",
-                "passthrough",
-                "synthesize"
-              ],
-              "default": "merge"
-            },
-            "aliases": {
-              "type": "array",
-              "items": {
-                "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path"
-              },
-              "default": [
-                "/AGENTS.md",
-                "/agents.md"
-              ]
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+          "default": true,
+          "type": "boolean"
         },
         "api_catalog": {
-          "type": "object",
-          "properties": {
-            "path": {
-              "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path",
-              "default": "/.well-known/api-catalog"
-            },
-            "mode": {
-              "type": "string",
-              "enum": [
-                "merge",
-                "replace",
-                "passthrough",
-                "synthesize"
-              ],
-              "default": "merge"
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+          "default": true,
+          "type": "boolean"
         },
         "ai_catalog": {
-          "type": "object",
-          "properties": {
-            "path": {
-              "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path",
-              "default": "/.well-known/ard.json"
-            },
-            "aliases": {
-              "type": "array",
-              "items": {
-                "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path"
-              },
-              "default": [
-                "/.well-known/ai-catalog.json"
-              ]
-            },
-            "mode": {
-              "type": "string",
-              "enum": [
-                "synthesize",
-                "merge",
-                "passthrough"
-              ],
-              "default": "synthesize"
-            },
-            "skill_type": {
-              "type": "string",
-              "enum": [
-                "application/ai-skill+md",
-                "text/markdown; profile=\"urn:air:agent-skills\"",
-                "application/agent-skills+md"
-              ],
-              "default": "application/ai-skill+md"
-            },
-            "host_identifier": {
-              "type": "string",
-              "default": ""
-            },
-            "representative_queries": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              },
-              "maxItems": 5,
-              "default": []
-            },
-            "tags": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              },
-              "default": []
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+          "default": false,
+          "type": "boolean"
         },
         "agent_skills": {
-          "type": "object",
-          "properties": {
-            "path": {
-              "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path",
-              "default": "/.well-known/agent-skills/site/SKILL.md"
-            },
-            "mode": {
-              "type": "string",
-              "enum": [
-                "merge",
-                "replace",
-                "passthrough",
-                "synthesize"
-              ],
-              "default": "synthesize"
-            },
-            "name": {
-              "type": "string",
-              "maxLength": 64,
-              "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*)?$",
-              "default": ""
-            },
-            "description": {
-              "type": "string",
-              "default": ""
-            },
-            "aliases": {
-              "type": "array",
-              "items": {
-                "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path"
-              },
-              "default": [
-                "/.well-known/agent-skills/site/SKILLS.md",
-                "/.well-known/agent-skills/site/skill.md",
-                "/.well-known/agent-skills/site/skills.md"
-              ]
-            },
-            "hints": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "heading": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "body": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                },
-                "required": [
-                  "heading",
-                  "body"
-                ],
-                "additionalProperties": false
-              },
-              "default": []
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+          "default": true,
+          "type": "boolean"
         },
         "agent_skills_index": {
-          "type": "object",
-          "properties": {
-            "path": {
-              "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path",
-              "default": "/.well-known/agent-skills/index.json"
-            },
-            "mode": {
-              "type": "string",
-              "enum": [
-                "synthesize",
-                "passthrough"
-              ],
-              "default": "synthesize"
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+          "default": true,
+          "type": "boolean"
         },
-        "origin_trial": {
-          "type": "object",
-          "properties": {
-            "tokens": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9+/]+={0,2}$"
-              },
-              "default": []
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+        "subresource_integrity": {
+          "default": true,
+          "type": "boolean"
         },
-        "paths": {
-          "type": "object",
-          "properties": {
-            "namespace": {
-              "$ref": "#/definitions/WebMCPConfig/properties/manifest/properties/path",
-              "default": "/_webmcp"
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+        "fallback_widget": {
+          "default": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "manifest": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "path": {
+          "default": "/.well-known/webmcp",
+          "type": "string",
+          "minLength": 1
         },
-        "injection": {
-          "type": "object",
-          "properties": {
-            "exclude_paths": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "default": []
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+        "aliases": {
+          "default": [
+            "/.well-known/webmcp.json"
+          ],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "webmcp_landing": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "path": {
+          "default": "/mcp",
+          "type": "string",
+          "minLength": 1
         },
-        "cache": {
-          "type": "object",
-          "properties": {
-            "manifest_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 300
-            },
-            "manifest_s_maxage": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "manifest_swr": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 604800
-            },
-            "manifest_sie": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "landing_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 300
-            },
-            "landing_s_maxage": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "landing_swr": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "landing_sie": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "llms_txt_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 300
-            },
-            "llms_txt_s_maxage": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 21600
-            },
-            "llms_txt_swr": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "llms_txt_sie": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "robots_txt_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 300
-            },
-            "robots_txt_s_maxage": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 21600
-            },
-            "robots_txt_swr": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "robots_txt_sie": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "agents_md_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 300
-            },
-            "agents_md_s_maxage": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 21600
-            },
-            "agents_md_swr": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "agents_md_sie": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "agents_md_redirect_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "agents_md_redirect_s_maxage": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 604800
-            },
-            "api_catalog_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 300
-            },
-            "api_catalog_s_maxage": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 21600
-            },
-            "api_catalog_swr": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "api_catalog_sie": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "ai_catalog_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 300
-            },
-            "ai_catalog_s_maxage": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 21600
-            },
-            "ai_catalog_swr": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "ai_catalog_sie": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "agent_skills_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 300
-            },
-            "agent_skills_s_maxage": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 21600
-            },
-            "agent_skills_swr": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "agent_skills_sie": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "agent_skills_redirect_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "agent_skills_redirect_s_maxage": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 604800
-            },
-            "agent_skills_index_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 300
-            },
-            "agent_skills_index_s_maxage": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 21600
-            },
-            "agent_skills_index_swr": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "agent_skills_index_sie": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 86400
-            },
-            "bootstrap_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 31536000
-            },
-            "widget_max_age": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 31536000
-            },
-            "executor_defaults": {
-              "type": "object",
-              "properties": {
-                "max_age": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "default": 0
-                },
-                "s_maxage": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "default": 300
-                },
-                "swr": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "default": 1800
-                },
-                "sie": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "default": 86400
-                }
-              },
-              "additionalProperties": false,
-              "default": {}
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+        "template": {
+          "type": "string"
+        }
+      }
+    },
+    "llms_txt": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "path": {
+          "default": "/llms.txt",
+          "type": "string",
+          "minLength": 1
         },
-        "cors": {
-          "type": "object",
-          "properties": {
-            "allowed_origins": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "default": []
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+        "mode": {
+          "default": "merge",
+          "type": "string",
+          "enum": [
+            "merge",
+            "replace",
+            "passthrough",
+            "synthesize"
+          ]
+        }
+      }
+    },
+    "robots_txt": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "path": {
+          "default": "/robots.txt",
+          "type": "string",
+          "minLength": 1
         },
-        "health": {
-          "type": "object",
-          "properties": {
-            "public": {
-              "type": "boolean",
-              "default": true
-            },
-            "token": {
-              "type": "string",
-              "default": ""
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+        "mode": {
+          "default": "merge",
+          "type": "string",
+          "enum": [
+            "merge",
+            "passthrough"
+          ]
+        }
+      }
+    },
+    "agents_md": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "path": {
+          "default": "/.well-known/agents.md",
+          "type": "string",
+          "minLength": 1
         },
-        "dev": {
-          "type": "object",
-          "properties": {
-            "origin": {
-              "type": "string",
-              "default": "http://localhost:8080"
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+        "mode": {
+          "default": "merge",
+          "type": "string",
+          "enum": [
+            "merge",
+            "replace",
+            "passthrough",
+            "synthesize"
+          ]
         },
-        "rate_limit": {
-          "type": "object",
-          "properties": {
-            "requests_per_minute_per_ip": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "default": 60
-            }
-          },
-          "additionalProperties": false,
-          "default": {}
+        "aliases": {
+          "default": [
+            "/AGENTS.md",
+            "/agents.md"
+          ],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "api_catalog": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "path": {
+          "default": "/.well-known/api-catalog",
+          "type": "string",
+          "minLength": 1
         },
-        "tools": {
+        "mode": {
+          "default": "merge",
+          "type": "string",
+          "enum": [
+            "merge",
+            "replace",
+            "passthrough",
+            "synthesize"
+          ]
+        }
+      }
+    },
+    "ai_catalog": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "path": {
+          "default": "/.well-known/ard.json",
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "default": [
+            "/.well-known/ai-catalog.json"
+          ],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "mode": {
+          "default": "synthesize",
+          "type": "string",
+          "enum": [
+            "synthesize",
+            "merge",
+            "passthrough"
+          ]
+        },
+        "skill_type": {
+          "default": "application/ai-skill+md",
+          "type": "string",
+          "enum": [
+            "application/ai-skill+md",
+            "text/markdown; profile=\"urn:air:agent-skills\"",
+            "application/agent-skills+md"
+          ]
+        },
+        "host_identifier": {
+          "default": "",
+          "type": "string"
+        },
+        "representative_queries": {
+          "default": [],
+          "maxItems": 5,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tags": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "agent_skills": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "path": {
+          "default": "/.well-known/agent-skills/site/SKILL.md",
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "default": "synthesize",
+          "type": "string",
+          "enum": [
+            "merge",
+            "replace",
+            "passthrough",
+            "synthesize"
+          ]
+        },
+        "name": {
+          "default": "",
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*)?$"
+        },
+        "description": {
+          "default": "",
+          "type": "string"
+        },
+        "aliases": {
+          "default": [
+            "/.well-known/agent-skills/site/SKILLS.md",
+            "/.well-known/agent-skills/site/skill.md",
+            "/.well-known/agent-skills/site/skills.md"
+          ],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "hints": {
+          "default": [],
           "type": "array",
           "items": {
             "type": "object",
             "properties": {
-              "name": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 64,
-                "pattern": "^[a-z][a-z0-9_]*$"
-              },
-              "title": {
+              "heading": {
                 "type": "string",
                 "minLength": 1
               },
-              "description": {
+              "body": {
                 "type": "string",
                 "minLength": 1
+              }
+            },
+            "required": [
+              "heading",
+              "body"
+            ]
+          }
+        }
+      }
+    },
+    "agent_skills_index": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "path": {
+          "default": "/.well-known/agent-skills/index.json",
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "default": "synthesize",
+          "type": "string",
+          "enum": [
+            "synthesize",
+            "passthrough"
+          ]
+        }
+      }
+    },
+    "origin_trial": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+          }
+        }
+      }
+    },
+    "paths": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "default": "/_webmcp",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "injection": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "exclude_paths": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cache": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "manifest_max_age": {
+          "default": 300,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "manifest_s_maxage": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "manifest_swr": {
+          "default": 604800,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "manifest_sie": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "landing_max_age": {
+          "default": 300,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "landing_s_maxage": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "landing_swr": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "landing_sie": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "llms_txt_max_age": {
+          "default": 300,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "llms_txt_s_maxage": {
+          "default": 21600,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "llms_txt_swr": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "llms_txt_sie": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "robots_txt_max_age": {
+          "default": 300,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "robots_txt_s_maxage": {
+          "default": 21600,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "robots_txt_swr": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "robots_txt_sie": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agents_md_max_age": {
+          "default": 300,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agents_md_s_maxage": {
+          "default": 21600,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agents_md_swr": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agents_md_sie": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agents_md_redirect_max_age": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agents_md_redirect_s_maxage": {
+          "default": 604800,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "api_catalog_max_age": {
+          "default": 300,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "api_catalog_s_maxage": {
+          "default": 21600,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "api_catalog_swr": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "api_catalog_sie": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "ai_catalog_max_age": {
+          "default": 300,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "ai_catalog_s_maxage": {
+          "default": 21600,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "ai_catalog_swr": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "ai_catalog_sie": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agent_skills_max_age": {
+          "default": 300,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agent_skills_s_maxage": {
+          "default": 21600,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agent_skills_swr": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agent_skills_sie": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agent_skills_redirect_max_age": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agent_skills_redirect_s_maxage": {
+          "default": 604800,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agent_skills_index_max_age": {
+          "default": 300,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agent_skills_index_s_maxage": {
+          "default": 21600,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agent_skills_index_swr": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "agent_skills_index_sie": {
+          "default": 86400,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "bootstrap_max_age": {
+          "default": 31536000,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "widget_max_age": {
+          "default": 31536000,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "executor_defaults": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "max_age": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "s_maxage": {
+              "default": 300,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "swr": {
+              "default": 1800,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "sie": {
+              "default": 86400,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        }
+      }
+    },
+    "cors": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "allowed_origins": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "health": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "public": {
+          "default": true,
+          "type": "boolean"
+        },
+        "token": {
+          "default": "",
+          "type": "string"
+        }
+      }
+    },
+    "dev": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "origin": {
+          "default": "http://localhost:8080",
+          "type": "string"
+        }
+      }
+    },
+    "rate_limit": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "requests_per_minute_per_ip": {
+          "default": 60,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "tools": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input_schema": {
+            "default": {
+              "type": "object",
+              "required": [],
+              "properties": {}
+            },
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "object"
               },
-              "input_schema": {
+              "required": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "properties": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "$ref": "#/definitions/__schema0"
+                }
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "executor": {
+            "oneOf": [
+              {
                 "type": "object",
                 "properties": {
                   "type": {
                     "type": "string",
-                    "const": "object"
+                    "const": "sitemap_filter"
                   },
-                  "required": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "default": []
+                  "sitemap_url": {
+                    "type": "string",
+                    "format": "uri"
                   },
-                  "properties": {
-                    "type": "object",
-                    "additionalProperties": {
-                      "type": "object",
-                      "properties": {
-                        "type": {
-                          "type": "string",
-                          "enum": [
-                            "string",
-                            "integer",
-                            "number",
-                            "boolean",
-                            "array"
-                          ]
-                        },
-                        "description": {
-                          "type": "string"
-                        },
-                        "minimum": {
-                          "type": "number"
-                        },
-                        "maximum": {
-                          "type": "number"
-                        },
-                        "pattern": {
-                          "type": "string"
-                        },
-                        "enum": {
-                          "type": "array",
-                          "items": {
-                            "type": [
-                              "string",
-                              "number",
-                              "boolean"
-                            ]
-                          }
-                        },
-                        "items": {
-                          "$ref": "#/definitions/WebMCPConfig/properties/tools/items/properties/input_schema/properties/properties/additionalProperties"
-                        },
-                        "default": {
-                          "type": [
-                            "string",
-                            "number",
-                            "boolean"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "type"
-                      ],
-                      "additionalProperties": false
-                    },
-                    "default": {}
+                  "max_results": {
+                    "default": 20,
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 200
                   }
                 },
                 "required": [
-                  "type"
-                ],
-                "additionalProperties": false,
-                "default": {
-                  "type": "object",
-                  "required": [],
-                  "properties": {}
-                }
-              },
-              "executor": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "type": {
-                        "type": "string",
-                        "const": "sitemap_filter"
-                      },
-                      "sitemap_url": {
-                        "$ref": "#/definitions/WebMCPConfig/properties/origin/properties/base_url"
-                      },
-                      "max_results": {
-                        "type": "integer",
-                        "exclusiveMinimum": 0,
-                        "maximum": 200,
-                        "default": 20
-                      }
-                    },
-                    "required": [
-                      "type",
-                      "sitemap_url"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "type": {
-                        "type": "string",
-                        "const": "rss_feed"
-                      },
-                      "feed_url": {
-                        "$ref": "#/definitions/WebMCPConfig/properties/tools/items/properties/executor/anyOf/0/properties/sitemap_url"
-                      },
-                      "max_items": {
-                        "type": "integer",
-                        "exclusiveMinimum": 0,
-                        "maximum": 200,
-                        "default": 20
-                      }
-                    },
-                    "required": [
-                      "type",
-                      "feed_url"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "type": {
-                        "type": "string",
-                        "const": "dom_extract"
-                      },
-                      "url_template": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "selector": {
-                        "type": "string",
-                        "default": "main, article, [role=main]"
-                      },
-                      "strip": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "default": [
-                          "nav",
-                          "footer",
-                          "aside",
-                          "script",
-                          "style",
-                          "noscript"
-                        ]
-                      },
-                      "max_chars": {
-                        "type": "integer",
-                        "exclusiveMinimum": 0,
-                        "maximum": 100000,
-                        "default": 8000
-                      }
-                    },
-                    "required": [
-                      "type",
-                      "url_template"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "type": {
-                        "type": "string",
-                        "const": "http_json"
-                      },
-                      "url_template": {
-                        "$ref": "#/definitions/WebMCPConfig/properties/tools/items/properties/executor/anyOf/2/properties/url_template"
-                      },
-                      "method": {
-                        "type": "string",
-                        "enum": [
-                          "GET",
-                          "POST"
-                        ],
-                        "default": "GET"
-                      },
-                      "project": {
-                        "type": "object",
-                        "properties": {
-                          "type": {
-                            "type": "string",
-                            "enum": [
-                              "array",
-                              "first",
-                              "raw"
-                            ],
-                            "default": "raw"
-                          },
-                          "fields": {
-                            "type": "object",
-                            "additionalProperties": {
-                              "type": "string"
-                            }
-                          }
-                        },
-                        "additionalProperties": false
-                      }
-                    },
-                    "required": [
-                      "type",
-                      "url_template"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "type": {
-                        "type": "string",
-                        "const": "http_get"
-                      },
-                      "url_template": {
-                        "$ref": "#/definitions/WebMCPConfig/properties/tools/items/properties/executor/anyOf/2/properties/url_template"
-                      },
-                      "method": {
-                        "type": "string",
-                        "enum": [
-                          "GET"
-                        ],
-                        "default": "GET"
-                      },
-                      "max_bytes": {
-                        "type": "integer",
-                        "exclusiveMinimum": 0,
-                        "maximum": 10000000,
-                        "default": 1048576
-                      },
-                      "allowed_content_types": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "default": [
-                          "text/*",
-                          "application/json",
-                          "application/xml",
-                          "application/rss+xml",
-                          "application/atom+xml"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "type",
-                      "url_template"
-                    ],
-                    "additionalProperties": false
-                  }
+                  "type",
+                  "sitemap_url"
                 ]
               },
-              "annotations": {
+              {
                 "type": "object",
                 "properties": {
-                  "read_only_hint": {
-                    "type": "boolean"
+                  "type": {
+                    "type": "string",
+                    "const": "rss_feed"
                   },
-                  "untrusted_content_hint": {
-                    "type": "boolean"
+                  "feed_url": {
+                    "type": "string",
+                    "format": "uri"
                   },
-                  "consequential_hint": {
-                    "type": "boolean"
+                  "max_items": {
+                    "default": 20,
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 200
                   }
                 },
-                "additionalProperties": false
+                "required": [
+                  "type",
+                  "feed_url"
+                ]
               },
-              "cache": {
+              {
                 "type": "object",
                 "properties": {
-                  "max_age": {
-                    "type": "integer",
-                    "minimum": 0
+                  "type": {
+                    "type": "string",
+                    "const": "dom_extract"
                   },
-                  "s_maxage": {
-                    "type": "integer",
-                    "minimum": 0
+                  "url_template": {
+                    "type": "string",
+                    "minLength": 1
                   },
-                  "swr": {
-                    "type": "integer",
-                    "minimum": 0
+                  "selector": {
+                    "default": "main, article, [role=main]",
+                    "type": "string"
                   },
-                  "sie": {
-                    "type": "integer",
-                    "minimum": 0
-                  }
-                },
-                "additionalProperties": false
-              },
-              "rate_limit": {
-                "type": "object",
-                "properties": {
-                  "burst": {
-                    "type": "integer",
-                    "exclusiveMinimum": 0
-                  }
-                },
-                "additionalProperties": false
-              }
-            },
-            "required": [
-              "name",
-              "description",
-              "executor"
-            ],
-            "additionalProperties": false
-          },
-          "minItems": 1
-        },
-        "forms": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 64,
-                "pattern": "^[a-z][a-z0-9_]*$"
-              },
-              "description": {
-                "type": "string",
-                "minLength": 1
-              },
-              "selector": {
-                "type": "string",
-                "minLength": 1
-              },
-              "paths": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "default": []
-              },
-              "autosubmit": {
-                "type": "boolean",
-                "default": false
-              },
-              "params": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "selector": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "description": {
-                      "type": "string",
-                      "minLength": 1
+                  "strip": {
+                    "default": [
+                      "nav",
+                      "footer",
+                      "aside",
+                      "script",
+                      "style",
+                      "noscript"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
                     }
                   },
-                  "required": [
-                    "selector",
-                    "description"
-                  ],
-                  "additionalProperties": false
+                  "max_chars": {
+                    "default": 8000,
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 100000
+                  }
                 },
-                "default": []
+                "required": [
+                  "type",
+                  "url_template"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http_json"
+                  },
+                  "url_template": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "method": {
+                    "default": "GET",
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "POST"
+                    ]
+                  },
+                  "project": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "raw",
+                        "type": "string",
+                        "enum": [
+                          "array",
+                          "first",
+                          "raw"
+                        ]
+                      },
+                      "fields": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "url_template"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http_get"
+                  },
+                  "url_template": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "method": {
+                    "default": "GET",
+                    "type": "string",
+                    "enum": [
+                      "GET"
+                    ]
+                  },
+                  "max_bytes": {
+                    "default": 1048576,
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 10000000
+                  },
+                  "allowed_content_types": {
+                    "default": [
+                      "text/*",
+                      "application/json",
+                      "application/xml",
+                      "application/rss+xml",
+                      "application/atom+xml"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "url_template"
+                ]
               }
-            },
-            "required": [
-              "name",
-              "description",
-              "selector"
-            ],
-            "additionalProperties": false
+            ]
           },
-          "default": []
+          "annotations": {
+            "type": "object",
+            "properties": {
+              "read_only_hint": {
+                "type": "boolean"
+              },
+              "untrusted_content_hint": {
+                "type": "boolean"
+              },
+              "consequential_hint": {
+                "type": "boolean"
+              }
+            }
+          },
+          "cache": {
+            "type": "object",
+            "properties": {
+              "max_age": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "s_maxage": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "swr": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "sie": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "rate_limit": {
+            "type": "object",
+            "properties": {
+              "burst": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "executor"
+        ]
+      }
+    },
+    "forms": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "selector": {
+            "type": "string",
+            "minLength": 1
+          },
+          "paths": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "autosubmit": {
+            "default": false,
+            "type": "boolean"
+          },
+          "params": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "selector": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "selector",
+                "description"
+              ]
+            }
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "selector"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "site",
+    "origin",
+    "tools"
+  ],
+  "definitions": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "boolean",
+            "array"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "enum": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "items": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/__schema0"
+            }
+          ]
+        },
+        "default": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
         }
       },
       "required": [
-        "schema_version",
-        "site",
-        "origin",
-        "tools"
-      ],
-      "additionalProperties": false
+        "type"
+      ]
     }
-  },
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  }
 }

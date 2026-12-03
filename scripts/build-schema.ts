@@ -7,15 +7,18 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { zodToJsonSchema } from "zod-to-json-schema";
+import { z } from "zod";
 import { ConfigSchema } from "../src/config-types.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 async function main(): Promise<void> {
-  const schema = zodToJsonSchema(ConfigSchema, {
-    name: "WebMCPConfig",
-    target: "jsonSchema7",
+  const schema = z.toJSONSchema(ConfigSchema, {
+    target: "draft-7",
+    io: "input",
+    // Runtime-only refinements (selector grammar, cross-field policy) cannot be
+    // represented in JSON Schema. The Worker still enforces them through Zod.
+    unrepresentable: "any",
   });
   const out = path.join(ROOT, "schemas", "webmcp.schema.json");
   await fs.mkdir(path.dirname(out), { recursive: true });

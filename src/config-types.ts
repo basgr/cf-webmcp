@@ -1,6 +1,6 @@
 /**
  * Zod schemas for the TOML config. Single source of truth.
- * JSON Schema (for VSCode autocomplete) is generated from these via zod-to-json-schema.
+ * JSON Schema (for VSCode autocomplete) is generated from these via Zod 4 `z.toJSONSchema`.
  */
 
 import { z } from "zod";
@@ -109,7 +109,7 @@ const UrlTemplate = z
 // <link href>. The host takes the [site].domain charset (letters, digits, dots, hyphens),
 // so no CR/LF, quote or whitespace can get in. The regex alone rules out a path, query,
 // fragment and credentials; the URL parse adds the port range. Letter case is spelled out
-// in the classes, not with the i flag: zod-to-json-schema drops flags, and the JSON schema
+// in the classes, not with the i flag: JSON Schema export does not preserve regex flags, and the JSON schema
 // an editor checks must accept what this schema accepts.
 const PUBLIC_URL_RE = /^[Hh][Tt][Tt][Pp][Ss]?:\/\/[A-Za-z0-9.-]+(:\d+)?$/;
 
@@ -655,7 +655,7 @@ const CacheBlock = z.object({
       swr: z.number().int().nonnegative().default(1_800),
       sie: z.number().int().nonnegative().default(86_400),
     })
-    .default({}),
+    .prefault({}),
 });
 
 const CorsBlock = z.object({
@@ -718,24 +718,24 @@ export const ConfigSchema = z.object({
   schema_version: z.literal(1),
   site: Site,
   origin: Origin,
-  features: Features.default({}),
-  manifest: ManifestBlock.default({}),
-  webmcp_landing: LandingBlock.default({}),
-  llms_txt: LlmsTxtBlock.default({}),
-  robots_txt: RobotsTxtBlock.default({}),
-  agents_md: AgentsMdBlock.default({}),
-  api_catalog: ApiCatalogBlock.default({}),
-  ai_catalog: AiCatalogBlock.default({}),
-  agent_skills: AgentSkillsBlock.default({}),
-  agent_skills_index: AgentSkillsIndexBlock.default({}),
-  origin_trial: OriginTrialBlock.default({}),
-  paths: PathsBlock.default({}),
-  injection: InjectionBlock.default({}),
-  cache: CacheBlock.default({}),
-  cors: CorsBlock.default({}),
-  health: HealthBlock.default({}),
-  dev: DevBlock.default({}),
-  rate_limit: RateLimitBlock.default({}),
+  features: Features.prefault({}),
+  manifest: ManifestBlock.prefault({}),
+  webmcp_landing: LandingBlock.prefault({}),
+  llms_txt: LlmsTxtBlock.prefault({}),
+  robots_txt: RobotsTxtBlock.prefault({}),
+  agents_md: AgentsMdBlock.prefault({}),
+  api_catalog: ApiCatalogBlock.prefault({}),
+  ai_catalog: AiCatalogBlock.prefault({}),
+  agent_skills: AgentSkillsBlock.prefault({}),
+  agent_skills_index: AgentSkillsIndexBlock.prefault({}),
+  origin_trial: OriginTrialBlock.prefault({}),
+  paths: PathsBlock.prefault({}),
+  injection: InjectionBlock.prefault({}),
+  cache: CacheBlock.prefault({}),
+  cors: CorsBlock.prefault({}),
+  health: HealthBlock.prefault({}),
+  dev: DevBlock.prefault({}),
+  rate_limit: RateLimitBlock.prefault({}),
   tools: z.array(Tool).min(1, "at least one tool is required"),
   forms: z.array(FormInjection).default([]),
 });
